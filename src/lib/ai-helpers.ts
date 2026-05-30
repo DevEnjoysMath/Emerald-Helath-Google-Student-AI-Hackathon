@@ -1,9 +1,11 @@
+'use server';
+
 import { GoogleGenerativeAI } from '@google/generative-ai';
 
 function getGenAI() {
-  const apiKey = process.env.NEXT_PUBLIC_GOOGLE_AI_API_KEY;
+  const apiKey = process.env.GOOGLE_AI_API_KEY;
   if (!apiKey) {
-    throw new Error('NEXT_PUBLIC_GOOGLE_AI_API_KEY is not set. Please add it to your .env.local file.');
+    throw new Error('GOOGLE_AI_API_KEY is not set. Please add it to your .env.local file.');
   }
   return new GoogleGenerativeAI(apiKey);
 }
